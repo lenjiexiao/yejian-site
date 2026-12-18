@@ -20,11 +20,15 @@
 
 - `assets/styles.css`：全站样式、响应式布局和减少动态效果适配。
 - `assets/config.js`：名字、后缀、邮箱、微信号、回复说明、保障天数等基础配置。
+- `assets/translations.js`：中文页面切换到英文时使用的双语词典。
+- `assets/language.js`：页头 EN / 中文切换、英文状态记忆、链接语言参数与英文字体适配。
 - `assets/app.js`：移动导航、FAQ、滚动显现、需求单生成与复制/邮件发送、套餐快捷选择与预算自动带入。
 - `assets/og-cover.png`：1200 × 630 社交分享封面。
 - `favicon.svg`、`robots.txt`、`sitemap.xml`。
 
 网站没有使用前端框架、CDN、外部字体、统计脚本或第三方图片，断网时也可直接打开页面。原来的“验收打勾”页面、首页清单预览、导航入口、本地保存脚本和关联样式入口已移除；站点不再包含验收勾选功能。
+
+站内语言切换：每个中文页面的页头都有 **EN / 中文** 按钮。点击 EN 后，当前页面会直接切换成英文版，不需要跳转到单独的英文文件夹；再次点击中文即可切回。英文状态会通过 `?lang=en` 与浏览器本地设置保留，站内链接、需求单动态提示和错误信息同步切换。没有单独的 `en/` 目录。
 
 ## 二、先看效果
 
@@ -50,15 +54,18 @@
 window.SITE_CONFIG = {
   brand: "页见",
   suffix: "独立建站",
+  brandEn: "Yejian",
+  suffixEn: "Independent Web Developer",
   email: "3120654131@qq.com",
   wechat: "wwy58878581",
   siteUrl: "https://lenjiexiao.github.io/yejian-site",
   responseNote: "看到后会在 1 个工作日内回复",
+  responseNoteEn: "I usually reply within one business day",
   warrantyDays: 14
 };
 ```
 
-`config.js` 会更新页头与页脚名字、后缀、邮箱、微信、回复说明、保障天数与年份。建议把 `brand` 换成你的真实姓名、常用昵称或可识别个人品牌名，例如“林默”。
+`config.js` 会更新页头与页脚的中英文名字、后缀、邮箱、微信、回复说明、保障天数与年份。建议把 `brand` / `brandEn` 换成你的真实姓名或可识别个人品牌名。
 
 为了搜索引擎、页面标题与无 JavaScript 环境也能读到正确信息，还要全局搜索并替换 HTML 中的：
 

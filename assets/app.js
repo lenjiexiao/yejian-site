@@ -5,10 +5,13 @@
     {
       brand: "页见",
       suffix: "独立建站",
+      brandEn: "Yejian",
+      suffixEn: "Independent Web Developer",
       email: "3120654131@qq.com",
       wechat: "wwy58878581",
       siteUrl: "https://lenjiexiao.github.io/yejian-site",
       responseNote: "看到后会在 1 个工作日内回复",
+      responseNoteEn: "I usually reply within one business day",
       warrantyDays: 14
     },
     window.SITE_CONFIG || {}
@@ -17,12 +20,17 @@
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function initConfig() {
+    var isEnglish = document.documentElement.lang === "en";
+    var brandName = isEnglish ? config.brandEn : config.brand;
+    var brandSuffix = isEnglish ? config.suffixEn : config.suffix;
+    var responseNote = isEnglish ? config.responseNoteEn : config.responseNote;
+
     document.querySelectorAll("[data-site-brand], .brand-text strong").forEach(function (el) {
-      el.textContent = config.brand;
+      el.textContent = brandName;
     });
 
     document.querySelectorAll("[data-site-suffix], .brand-text small").forEach(function (el) {
-      el.textContent = config.suffix;
+      el.textContent = brandSuffix;
     });
 
     document.querySelectorAll("[data-site-email-link]").forEach(function (el) {
@@ -40,7 +48,7 @@
     });
 
     document.querySelectorAll("[data-site-response]").forEach(function (el) {
-      el.textContent = config.responseNote;
+      el.textContent = responseNote;
     });
 
     document.querySelectorAll("[data-site-warranty]").forEach(function (el) {
@@ -199,15 +207,25 @@
   }
 
   function buildEstimate(type) {
-    var estimates = {
-      landing: "初步参考：¥500 档",
-      brand: "初步参考：¥1,760 档",
-      booking: "初步参考：¥3,899 档",
-      commerce: "复杂商城、支付或会员需单独评估",
-      redesign: "初步参考：¥500 档起，按范围评估",
-      other: "初步参考：沟通后评估"
-    };
-    return estimates[type] || "初步参考：沟通后评估";
+    var english = document.documentElement.lang === "en";
+    var estimates = english
+      ? {
+          landing: "Initial reference: ¥500 tier",
+          brand: "Initial reference: ¥1,760 tier",
+          booking: "Initial reference: ¥3,899 tier",
+          commerce: "Custom e-commerce, payments or membership need a separate quote",
+          redesign: "Initial reference: from ¥500 tier, subject to scope",
+          other: "Initial reference: to be discussed"
+        }
+      : {
+          landing: "初步参考：¥500 档",
+          brand: "初步参考：¥1,760 档",
+          booking: "初步参考：¥3,899 档",
+          commerce: "复杂商城、支付或会员需单独评估",
+          redesign: "初步参考：¥500 档起，按范围评估",
+          other: "初步参考：沟通后评估"
+        };
+    return estimates[type] || (english ? "Initial reference: to be discussed" : "初步参考：沟通后评估");
   }
 
   function getLabel(select) {
@@ -232,6 +250,9 @@
     var copyStatus = document.getElementById("copy-status");
     var resultNote = document.getElementById("brief-result-note");
     var latestText = "";
+    var isEnglish = function () {
+      return document.documentElement.lang === "en";
+    };
 
     var fields = {
       name: document.getElementById("brief-name"),
@@ -275,17 +296,17 @@
       var message = "";
 
       if (name === "name" && (!value || value.length < 2)) {
-        message = "请填写至少 2 个字符的称呼。";
+        message = isEnglish() ? "Please enter at least 2 characters." : "请填写至少 2 个字符的称呼。";
       } else if (name === "contact" && (!value || value.length < 5)) {
-        message = "请填写能联系到你的邮箱、微信或手机号。";
+        message = isEnglish() ? "Please enter an email, WeChat ID or phone number I can use." : "请填写能联系到你的邮箱、微信或手机号。";
       } else if (name === "type" && !value) {
-        message = "请选择一个最接近的网站类型。";
+        message = isEnglish() ? "Please choose the closest project type." : "请选择一个最接近的网站类型。";
       } else if (name === "budget" && !value) {
-        message = "请选择一个预算范围，方便给出更实际的建议。";
+        message = isEnglish() ? "Please choose a budget range so I can give practical advice." : "请选择一个预算范围，方便给出更实际的建议。";
       } else if (name === "message" && (!value || value.length < 10)) {
-        message = "请至少用 10 个字描述你的业务或目标。";
+        message = isEnglish() ? "Please describe your business or goal in at least 10 characters." : "请至少用 10 个字描述你的业务或目标。";
       } else if (name === "consent" && !value) {
-        message = "请先确认同意通过你留下的方式联系你。";
+        message = isEnglish() ? "Please confirm that I may contact you using the details above." : "请先确认同意通过你留下的方式联系你。";
       }
 
       setError(field, message);
@@ -326,29 +347,48 @@
       var budgetLabel = getLabel(fields.budget);
       var timelineLabel = fields.timeline.value
         ? getLabel(fields.timeline)
-        : "尚未确定";
+        : (isEnglish() ? "Not decided yet" : "尚未确定");
       var estimate = buildEstimate(fields.type.value);
-      var messageLines = [
-        "【网站项目咨询】",
-        "称呼：" + fields.name.value.trim(),
-        "联系方式：" + fields.contact.value.trim(),
-        "网站类型：" + typeLabel,
-        "预算范围：" + budgetLabel,
-        "期望上线：" + timelineLabel,
-        "需求说明：" + fields.message.value.trim(),
-        "",
-        "备注：" + estimate + "（仅为基于所选类型的初步参考，不是最终报价）"
-      ];
+      var messageLines = isEnglish()
+        ? [
+            "[Website Project Brief]",
+            "Name: " + fields.name.value.trim(),
+            "Contact: " + fields.contact.value.trim(),
+            "Project type: " + typeLabel,
+            "Budget: " + budgetLabel,
+            "Preferred launch: " + timelineLabel,
+            "Project notes: " + fields.message.value.trim(),
+            "",
+            "Note: " + estimate + " (an initial reference based on the selected type, not a final quote)"
+          ]
+        : [
+            "【网站项目咨询】",
+            "称呼：" + fields.name.value.trim(),
+            "联系方式：" + fields.contact.value.trim(),
+            "网站类型：" + typeLabel,
+            "预算范围：" + budgetLabel,
+            "期望上线：" + timelineLabel,
+            "需求说明：" + fields.message.value.trim(),
+            "",
+            "备注：" + estimate + "（仅为基于所选类型的初步参考，不是最终报价）"
+          ];
 
       latestText = messageLines.join("\n");
       output.textContent = latestText;
       resultEstimate.textContent = estimate;
-      resultNote.textContent = "资料只在当前浏览器中整理，尚未发送。";
+      resultNote.textContent = isEnglish()
+        ? "Your details stay in this browser and have not been sent."
+        : "资料只在当前浏览器中整理，尚未发送。";
       emailButton.href =
         "mailto:" +
         config.email +
         "?subject=" +
-        encodeURIComponent("网站项目咨询｜" + fields.name.value.trim() + "｜" + typeLabel) +
+        encodeURIComponent(
+          (isEnglish() ? "Website Project Enquiry | " : "网站项目咨询｜") +
+            fields.name.value.trim() +
+            (isEnglish() ? " | " : "｜") +
+            typeLabel
+        ) +
         "&body=" +
         encodeURIComponent(latestText);
       copyStatus.textContent = "";
@@ -366,10 +406,14 @@
 
       var finish = function (ok) {
         if (ok) {
-          copyStatus.textContent = "已复制。打开邮件或微信，粘贴后发送即可。";
+          copyStatus.textContent = isEnglish()
+            ? "Copied. Paste it into an email or WeChat message to send it."
+            : "已复制。打开邮件或微信，粘贴后发送即可。";
         } else {
           selectResultText();
-          copyStatus.textContent = "浏览器未允许自动复制，已为你选中全部文字。请按 Ctrl+C（Mac 用 Command+C）复制。";
+          copyStatus.textContent = isEnglish()
+            ? "Automatic copying is blocked here, so I selected the full text for you. Press Ctrl+C (Command+C on Mac) to copy."
+            : "浏览器未允许自动复制，已为你选中全部文字。请按 Ctrl+C（Mac 用 Command+C）复制。";
         }
       };
 
@@ -417,6 +461,16 @@
       selection.addRange(range);
       output.focus({ preventScroll: true });
     }
+
+    document.addEventListener("site:languagechange", function () {
+      Object.keys(fields).forEach(function (name) {
+        setError(fields[name], "");
+      });
+      latestText = "";
+      copyStatus.textContent = "";
+      result.hidden = true;
+      output.textContent = "";
+    });
   }
 
   initConfig();

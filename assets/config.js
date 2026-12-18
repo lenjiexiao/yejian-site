@@ -6,9 +6,12 @@
 window.SITE_CONFIG = {
   brand: "页见",
   suffix: "独立建站",
+  brandEn: "Yejian",
+  suffixEn: "Independent Web Developer",
   email: "3120654131@qq.com",
   wechat: "wwy58878581",
   siteUrl: "https://lenjiexiao.github.io/yejian-site",
   responseNote: "看到后会在 1 个工作日内回复",
+  responseNoteEn: "I usually reply within one business day",
   warrantyDays: 14
 };
