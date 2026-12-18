@@ -7,7 +7,7 @@
       suffix: "独立建站",
       email: "3120654131@qq.com",
       wechat: "wwy58878581",
-      siteUrl: "https://www.yejian.studio",
+      siteUrl: "https://lenjiexiao.github.io/yejian-site",
       responseNote: "看到后会在 1 个工作日内回复",
       warrantyDays: 14
     },

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.yejian.studio/sitemap.xml
+Sitemap: https://lenjiexiao.github.io/yejian-site/sitemap.xml

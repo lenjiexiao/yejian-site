@@ -2,7 +2,7 @@
 
 这是一套可直接部署的中文个人接单网站，定位为“独立建站人本人直接对接”。页面使用第一人称表达，突出个人负责、沟通直接、报价透明和从需求做到上线。
 
-> 当前联系邮箱已设置为 `3120654131@qq.com`，微信号已设置为 `wwy58878581`。名字“页见”、网址 `https://www.yejian.studio`、三档价格、工期与行业方向示意仍为可替换示例，正式上线前请核对或替换。
+> 网站已通过 GitHub Pages 发布在 `https://lenjiexiao.github.io/yejian-site/`，对应仓库为 `https://github.com/lenjiexiao/yejian-site`。联系邮箱为 `3120654131@qq.com`，微信号为 `wwy58878581`。如果以后绑定自定义域名，请同步替换全站 canonical、分享图、sitemap 与配置中的 Pages 地址。
 
 ## 一、页面结构
 
@@ -28,7 +28,7 @@
 
 ## 二、先看效果
 
-直接双击 `index.html` 即可浏览。也可以把整个 `outputs` 目录交给任意静态服务器。
+直接双击 `D:\网站\index.html` 即可浏览。也可以把整个 `D:\网站` 目录交给任意静态服务器。
 
 建议检查：
 
@@ -52,7 +52,7 @@ window.SITE_CONFIG = {
   suffix: "独立建站",
   email: "3120654131@qq.com",
   wechat: "wwy58878581",
-  siteUrl: "https://www.yejian.studio",
+  siteUrl: "https://lenjiexiao.github.io/yejian-site",
   responseNote: "看到后会在 1 个工作日内回复",
   warrantyDays: 14
 };
@@ -64,13 +64,13 @@ window.SITE_CONFIG = {
 
 - “页见”“独立建站”；
 - `3120654131@qq.com`、`wwy58878581`（仅在需要更换联系方式时修改）；
-- `https://www.yejian.studio`；
+- `https://lenjiexiao.github.io/yejian-site`；
 - “14 天”；
 - “看到后会在 1 个工作日内回复”。
 
 ### 2. 域名相关位置
 
-把示例域名 `https://www.yejian.studio` 替换成正式域名，至少覆盖：
+如果以后绑定自己的域名，请把当前 Pages 地址 `https://lenjiexiao.github.io/yejian-site` 替换成新域名，至少覆盖：
 
 - 每个 HTML 页面的 `canonical`、`og:url`、`og:image`；
 - 首页 Person JSON-LD 结构化数据；
@@ -151,9 +151,9 @@ window.SITE_CONFIG = {
 
 ### 海外或全球访问的静态托管
 
-- Cloudflare Pages、Netlify、Vercel、GitHub Pages 等可直接发布整个 `outputs` 目录。
+- Cloudflare Pages、Netlify、Vercel、GitHub Pages 等可直接发布整个 `D:\网站` 目录。
 - 构建命令：无（纯静态站点）。
-- 发布目录：当前站点根目录（本项目为 `outputs`）。
+- 发布目录：当前站点根目录（本项目为 `D:\网站`）。
 - 上线后绑定自定义域名、启用 HTTPS、统一 `www` 与非 `www` 的规范地址。
 
 ### 中国大陆服务器
@@ -195,7 +195,7 @@ window.SITE_CONFIG = {
 ## 八、目录结构
 
 ```text
-outputs/
+D:\网站\
 ├─ index.html
 ├─ pricing.html
 ├─ process.html
